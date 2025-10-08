@@ -1,0 +1,45 @@
+{
+  "name": "the-internet-cypress",
+  "version": "1.0.0",
+  "private": true,
+  "description": "Cypress E2E suite for https://the-internet.herokuapp.com",
+  "main": "index.js",
+  "license": "ISC",
+  "scripts": {
+    "test:chrome": "cypress run --headed --browser chrome",
+    "test:ff": "cypress run --headed --browser firefox",
+    "test:all": "npm run test:chrome && npm run test:ff",
+
+    "cy:open": "cypress open",
+
+    "cy:run": "cypress run --browser chrome --headed --spec \"cypress/e2e/**/*.cy.js\"",
+
+    "cy:dl": "cypress run --browser chrome --headed --spec cypress/e2e/dynamic_loading.cy.js",
+    "cy:auth": "cypress run --browser chrome --headed --spec cypress/e2e/authentication.cy.js",
+    "cy:files": "cypress run --browser chrome --headed --spec cypress/e2e/file_ops.cy.js",
+    "cy:alerts": "cypress run --browser chrome --headed --spec cypress/e2e/javascript_alerts.cy.js",
+    "cy:form": "cypress run --browser chrome --headed --spec cypress/e2e/form_validation.cy.js",
+    "cy:broken": "cypress run --browser chrome --headed --spec cypress/e2e/broken_elements.cy.js",
+    "cy:adv": "cypress run --browser chrome --headed --spec cypress/e2e/advanced_scenarios.cy.js",
+
+    "cy:dnd:ff": "cypress run --browser firefox --headed --spec cypress/e2e/drag_and_drop.cy.js",
+
+    "cy:suite": "npm run cy:run && npm run cy:dnd:ff",
+
+    "cy:run:ff": "cypress run --browser firefox --headed --spec \"cypress/e2e/**/*.cy.js\"",
+
+    "report:run": "cypress run --reporter mochawesome --spec \"cypress/e2e/**/*.cy.js\"",
+    "report:merge": "mochawesome-merge cypress/reports/*.json > cypress/reports/merged.json",
+    "report:html": "marge cypress/reports/merged.json -f index -o cypress/reports/html",
+    "report:all": "npm run report:run && npm run report:merge && npm run report:html"
+  },
+  "devDependencies": {
+    "@4tw/cypress-drag-drop": "^2.3.1",
+    "cypress": "^15.3.0",
+    "cypress-iframe": "^1.0.1",
+    "cypress-real-events": "^1.15.0",
+    "marge": "^1.0.1",
+    "mochawesome": "^7.1.4",
+    "mochawesome-merge": "^5.0.0"
+  }
+}

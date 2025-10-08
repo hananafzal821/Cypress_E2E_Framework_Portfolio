@@ -1,0 +1,5 @@
+{
+  "credentials": {
+    "validUser": { "username": "tomsmith", "password": "SuperSecretPassword!" }
+  }
+}
